@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Restaurante Intervalo · aprovação de posts</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--tx:#1f1f1f;--mu:#777;--ln:#e3e1dc;--cor:#2E3B24;--ok:#1f8a4c;--aj:#c2780a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 80px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:8px}.av{width:64px;height:64px;border-radius:50%;background:var(--cor);display:grid;place-items:center;overflow:hidden;flex:none}
+.av img{width:70%}.h1{font-size:20px;font-weight:700;margin:0}.sub{color:var(--mu);font-size:13px}
+.intro{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin:18px 0 22px;font-size:14px}
+.resumo{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.resumo span{font-size:12px;border-radius:20px;padding:3px 10px;background:#eee}
+.post{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden;margin-bottom:22px}
+.topo{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:10px}.topo b{font-size:15px}.cod{color:var(--mu);font-size:12px}
+.st{font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap}.st.para_aprovar{background:#eef1ff;color:#3346b5}.st.aprovado,.st.agendado,.st.publicado{background:#e4f5ea;color:var(--ok)}.st.ajuste{background:#fff2dc;color:var(--aj)}
+.img{position:relative;background:#111}.img img{width:100%;display:block}
+.seta{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.85);width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}.seta.e{left:10px}.seta.d{right:10px}
+.cont{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:10px;padding:2px 8px}
+.corpo{padding:14px 16px 16px}.quando{color:var(--mu);font-size:13px;margin-bottom:8px}.leg{white-space:pre-wrap;font-size:14px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.b{border:1px solid var(--ln);background:none;border-radius:10px;padding:10px 14px;font:600 14px/1 inherit;cursor:pointer;color:var(--tx)}
+.b.ok{background:var(--ok);border-color:var(--ok);color:#fff}.b.aj{border-color:var(--aj);color:var(--aj)}
+textarea{width:100%;min-height:80px;margin-top:12px;border:1px solid var(--ln);border-radius:10px;padding:10px;font:inherit;display:none}
+.todos{position:sticky;bottom:12px;display:flex;justify-content:center}.todos[hidden]{display:none}.todos .b{box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.vazio{color:var(--mu);text-align:center;padding:40px}
+</style></head><body><div class="wrap">
+<header><div class="av"><img src="../logo.png" alt=""></div><div><p class="h1">Restaurante Intervalo</p><div class="sub">@restauranteintervalo · posts para aprovação</div></div></header>
+<div class="intro">Confira cada post com a legenda. Toque em <b>Aprovar</b> ou em <b>Pedir ajuste</b> (escreva o que mudar). A resposta é copiada para você colar na conversa com a agência.<div class="resumo" id="resumo"></div></div>
+<div id="lista"></div>
+<div class="todos" id="todos" hidden><button class="b ok" id="btTodos">Aprovar todos os pendentes</button></div>
+</div>
+<script>
+const POSTS=[{"codigo":"RI-0105","titulo":"Fiz o almoço. Ou quase isso 😂","data":"2027-01-05","hora":"11:00","formato":"Post","legenda":"Fiz o almoço. Ou quase isso 😂\n\nArroz, bife acebolado, legumes e salada, tudo prontinho na marmita do Intervalo. Tu só abre e almoça.\n\nJá marca aqui quem também \"cozinha\" assim 👇\n\nPeça pelo link na bio.\n\n📍 Av. Adolfo Fetter, 3425, loja 7 · Laguna Mall\n🕚 Almoço das 11h às 14h","status":"para_aprovar","img":"../feed/2027-01-05%20Conversa%20%C2%B7%20Marmita%20%C2%B7%20Tu%20cozinhou.png","slides":[]},{"codigo":"RI-0107","titulo":"Eventos no Intervalo","data":"2027-01-07","hora":"11:00","formato":"Post","legenda":"Tem comemoração em 2027? A gente começa a planejar contigo. 💚\n\nAniversário, evento da empresa ou aquele encontro que todo mundo vive adiando: o Intervalo prepara salgados, quiches, canapés, doces e tortas para a tua mesa.\n\nEntre em contato com a gente e peça seu orçamento.\n\n📍 Av. Adolfo Fetter, 3425, loja 7 · Laguna Mall","status":"para_aprovar","img":"../feed/2027-01-07%20Eventos%20%C2%B7%20Eventos%20no%20Intervalo.png","slides":[]},{"codigo":"RI-0112","titulo":"Com molho ou sem molho?","data":"2027-01-12","hora":"11:00","formato":"Post","legenda":"Com molho ou sem molho? Aqui a gente pergunta só por educação 😌\n\nNo buffet do Intervalo, o prato é montado do teu jeito. E o molho também.\n\nConta pra gente: tu é time com ou time sem? 👇\n\n📍 Av. Adolfo Fetter, 3425, loja 7 · Laguna Mall\n🕚 Almoço das 11h às 14h","status":"para_aprovar","img":"../feed/2027-01-12%20Conversa%20%C2%B7%20Molho%20%C2%B7%20Isso%20%C3%A9%20pergunta.png","slides":[]},{"codigo":"RI-0114","titulo":"Eventos que atendemos","data":"2027-01-14","hora":"11:00","formato":"Post","legenda":"Todo encontro merece uma mesa bonita. ✨\n\nA gente atende aniversários, eventos de empresas, encontros de família, confraternizações e muito mais. Tu nos conta a tua ideia e a gente cuida da comida.\n\nE se quiser, traz o teu evento para cá: o espaço do Intervalo está à disposição e tu paga só a alimentação. 💚\n\nEntre em contato com a gente e peça seu orçamento.\n\n📍 Av. Adolfo Fetter, 3425, loja 7 · Laguna Mall","status":"para_aprovar","img":"../feed/2027-01-14%20Eventos%20%C2%B7%20Eventos%20que%20atendemos.png","slides":[]},{"codigo":"RI-0119","titulo":"Já sabe o que vai almoçar hoje?","data":"2027-01-19","hora":"11:00","formato":"Post","legenda":"Já sabe o que vai almoçar hoje? A gente já pensou por ti 😋\n\nBife acebolado, feijão, arroz e uma salada bem colorida. Almoço de verdade, no meio do teu dia.\n\nManda pra quem sempre responde \"não sei, escolhe tu\" 😂\n\n📍 Av. Adolfo Fetter, 3425, loja 7 · Laguna Mall\n🕚 Almoço das 11h às 14h","status":"para_aprovar","img":"../feed/2027-01-19%20Conversa%20%C2%B7%20Bife%20acebolado%20%C2%B7%20Pensa%20nisso%20aqui.png","slides":[]},{"codigo":"RI-0121","titulo":"Uma mesa pensada para reunir quem importa","data":"2027-01-21","hora":"11:00","formato":"Post","legenda":"Uma mesa cheia, gente querida em volta e tu aproveitando a festa também. 💚\n\nFrios, salgados, canapés, tortinhas: a gente prepara a comida para que a tua única tarefa seja receber bem.\n\nMarca aqui quem não pode faltar na tua mesa 👇\n\nEntre em contato com a gente e peça seu orçamento.\n\n📍 Av. Adolfo Fetter, 3425, loja 7 · Laguna Mall","status":"para_aprovar","img":"../feed/2027-01-21%20Eventos%20%C2%B7%20Uma%20mesa%20pensada.png","slides":[]},{"codigo":"RI-0126","titulo":"Acredita em amor à primeira garfada?","data":"2027-01-26","hora":"11:00","formato":"Post","legenda":"Acredita em amor à primeira garfada? 😍\n\nBatata macia, molho cremoso e sementes por cima. Precisa dizer mais?\n\nQual prato te conquistou aqui no Intervalo? 👇\n\n📍 Av. Adolfo Fetter, 3425, loja 7 · Laguna Mall\n🕚 Almoço das 11h às 14h","status":"para_aprovar","img":"../feed/2027-01-26%20Conversa%20%C2%B7%20Batata%20%C2%B7%20Primeira%20garfada.png","slides":[]}], FONE="", NOME="Restaurante Intervalo";
+const ROT={para_aprovar:'Aguardando você',aprovado:'Aprovado',ajuste:'Ajuste pedido',agendado:'Aprovado · agendado',publicado:'Publicado'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dataBR=d=>{if(!d)return'';const[a,m,dd]=d.split('-');const dia=['dom','seg','ter','qua','qui','sex','sáb'][new Date(d+'T12:00').getDay()];return dia+', '+dd+'/'+m};
+async function enviar(txt){if(FONE){window.open('https://wa.me/'+FONE+'?text='+encodeURIComponent(txt),'_blank');return}
+ try{await navigator.clipboard.writeText(txt);alert('Resposta copiada. Cole na conversa com a agência.')}catch(e){prompt('Copie a resposta:',txt)}}
+function render(){const l=document.getElementById('lista');l.innerHTML=POSTS.length?'':'<div class="vazio">Nenhum post para aprovar agora.</div>';
+ const pend=POSTS.filter(p=>p.status==='para_aprovar');
+ document.getElementById('resumo').innerHTML='<span>'+POSTS.length+' posts</span><span>'+pend.length+' aguardando você</span>';
+ document.getElementById('todos').hidden=pend.length<2;
+ POSTS.forEach((p,i)=>{const s=p.slides.length>1?p.slides:[p.img];let k=0;const el=document.createElement('div');el.className='post';
+  el.innerHTML='<div class="topo"><div><b>'+esc(p.titulo)+'</b><div class="cod">'+esc(p.formato)+' · '+esc(p.codigo)+'</div></div><span class="st '+p.status+'">'+(ROT[p.status]||p.status)+'</span></div>'
+  +'<div class="img"><img alt="">'+(s.length>1?'<button class="seta e">‹</button><button class="seta d">›</button><span class="cont"></span>':'')+'</div>'
+  +'<div class="corpo"><div class="quando">Publicação sugerida: '+dataBR(p.data)+(p.hora?' às '+esc(p.hora):'')+'</div><div class="leg">'+esc(p.legenda)+'</div>'
+  +'<textarea placeholder="O que você quer mudar neste post?"></textarea><div class="acoes"><button class="b ok">Aprovar</button><button class="b aj">Pedir ajuste</button></div></div>';
+  const im=el.querySelector('.img img'),ct=el.querySelector('.cont');const pinta=()=>{im.src=s[k];if(ct)ct.textContent=(k+1)+'/'+s.length};pinta();
+  if(s.length>1){el.querySelector('.e').onclick=()=>{k=(k-1+s.length)%s.length;pinta()};el.querySelector('.d').onclick=()=>{k=(k+1)%s.length;pinta()}}
+  const ta=el.querySelector('textarea');
+  el.querySelector('.ok').onclick=()=>enviar('✅ '+NOME+' · APROVADO '+p.codigo+' · "'+p.titulo+'"');
+  el.querySelector('.aj').onclick=()=>{if(ta.style.display!=='block'){ta.style.display='block';ta.focus();el.querySelector('.aj').textContent='Enviar ajuste';return}
+   if(!ta.value.trim()){ta.focus();return}enviar('✏️ '+NOME+' · AJUSTE '+p.codigo+' · "'+p.titulo+'"\n'+ta.value.trim())};
+  l.appendChild(el)})}
+document.getElementById('btTodos').onclick=()=>{const pend=POSTS.filter(p=>p.status==='para_aprovar');
+ enviar('✅ '+NOME+' · APROVADOS ('+pend.length+'):\n'+pend.map(p=>p.codigo+' · "'+p.titulo+'"').join('\n'))};
+render();
+</script></body></html>

@@ -1,0 +1,129 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Dev to Dev · grade</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--tx:#262626;--mu:#8e8e8e;--ln:#dbdbdb;--cor:#7B35E8;--wa:#e9e2d5}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#121212;--tx:#f5f5f5;--mu:#a8a8a8;--ln:#262626;--wa:#0b141a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:935px;margin:0 auto;padding:24px 16px 60px}
+.voltar{display:inline-block;margin-bottom:10px;color:var(--mu);font-size:12px;text-decoration:none}.voltar:hover{color:var(--tx)}
+header{display:flex;gap:28px;align-items:center;padding:8px 0 20px}
+.av{width:96px;height:96px;border-radius:50%;background:var(--cor);display:grid;place-items:center;flex:none;overflow:hidden}
+.av img{width:70%}.av .ini{color:#fff;font-size:38px;font-weight:600}.h1{font-size:20px;margin:0 0 6px}.sub{color:var(--mu)}
+.abas{display:flex;justify-content:center;gap:48px;border-top:1px solid var(--ln);margin-bottom:14px}
+.abas button{background:none;border:0;border-top:1px solid transparent;margin-top:-1px;padding:14px 0;color:var(--mu);font:600 12px/1 inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.abas button.on{color:var(--tx);border-top-color:var(--tx)}
+.painel{display:none}.painel.on{display:block}
+.dica{color:var(--mu);font-size:12px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.dica button{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.it{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;background:#ddd;user-select:none}
+.it img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.n{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 6px;border-radius:10px}
+.it:hover::after,.st:hover::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.15)}
+.it.arrastando{opacity:.35}.it.alvo{outline:3px solid #0095f6;outline-offset:-3px}
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.st{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;cursor:pointer;background:#222}
+.st img{width:100%;height:100%;object-fit:cover;display:block}
+.grupo{margin:0 0 28px}.grupo h3{margin:0 0 2px;font-size:16px}.grupo p{margin:0 0 10px;color:var(--mu);font-size:12px}
+.chat{background:var(--wa);border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.bolha{background:var(--card);border-radius:10px;padding:6px;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.bolha img{width:100%;border-radius:6px;display:block}.bolha .t{font-size:12px;margin:6px 4px 2px;font-weight:600}
+.vazio{color:var(--mu);font-size:13px;padding:18px;text-align:center;grid-column:1/-1}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.mod.on{display:flex}.box{background:var(--card);display:flex;max-width:1100px;width:100%;max-height:92vh;border-radius:6px;overflow:hidden}
+.box img{max-height:92vh;max-width:62vw;object-fit:contain;background:#000}
+.lat{padding:18px 20px;overflow:auto;min-width:280px;flex:1}.lat h2{font-size:15px;margin:0 0 4px}.lat .d{color:var(--mu);font-size:12px;margin-bottom:14px}
+.lat .leg{white-space:pre-wrap}.lat .conf{margin-top:16px;font-size:12px;color:var(--mu);border-top:1px solid var(--ln);padding-top:12px}
+.car{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:3px 7px}.box img.sl{cursor:pointer}
+.tiras{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tiras button{border:2px solid transparent;padding:0;background:none;border-radius:6px;cursor:pointer;position:relative;overflow:hidden}.tiras button.on{border-color:#C8D58A}.tiras img{height:96px;display:block}.tiras b{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acoes .b{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:8px 12px;font:600 13px/1 inherit;cursor:pointer;text-decoration:none;display:inline-block}.acoes .b:hover{border-color:var(--tx)}.acoes .b.pri{background:var(--verde,#2E3B24);border-color:var(--verde,#2E3B24);color:#fff}
+.nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:0;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;z-index:10}
+.nav.p{left:12px}.nav.x{right:12px}.fechar{position:fixed;top:10px;right:16px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;z-index:10}
+.stb{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;border-radius:10px;padding:2px 7px;background:rgba(0,0,0,.6);color:#fff}
+.stb.para_aprovar{background:#3346b5}.stb.ajuste{background:#c2780a}.stb.aprovado{background:#1f8a4c}.stb.agendado{background:#0e6b5c}.stb.publicado{background:#555}.stb.recusado{background:#b3261e}
+.ag{display:grid;gap:8px}.ag .lin{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px}
+.ag .lin img{width:56px;height:70px;object-fit:cover;border-radius:6px;cursor:pointer}.ag .q{font-weight:600}.ag .m{color:var(--mu);font-size:12px}.ag .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ag .bt button,.ag .bt a{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:6px 9px;font:600 12px/1 inherit;cursor:pointer;text-decoration:none}.ag .bt .feito{background:#0e6b5c;border-color:#0e6b5c;color:#fff}
+.ag h4{margin:14px 0 2px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}.ag .lin.ok{opacity:.55}
+@media (max-width:700px){.ag .lin{grid-template-columns:48px 1fr}.ag .bt{grid-column:1/-1;justify-content:flex-start}}
+@media (max-width:700px){header{gap:16px}.av{width:64px;height:64px}.abas{gap:24px}.box{flex-direction:column}.box img{max-width:100%;max-height:60vh}}
+</style></head><body><div class="wrap">
+<a class="voltar" href="../../index.html">← todos os clientes</a>
+<header><div class="av"><img src="logo.png" alt=""></div><div><p class="h1">from_dev_to_dev</p><div class="sub">From Dev to Dev · prévia de conteúdo</div></div></header>
+<nav class="abas"><button data-aba="feed" class="on">Feed</button><button data-aba="stories">Stories</button><button data-aba="whats">WhatsApp</button><button data-aba="agenda">Agenda</button></nav>
+<section class="painel on" id="p-feed"><div class="dica"><span>Clique para ampliar e ver a legenda · arraste para mudar a ordem (primeiro da grade = post mais recente)</span><button id="reset">Voltar à ordem original</button></div><div class="grid" id="grid"></div></section>
+<section class="painel" id="p-stories"><div class="dica"><span>Stories em 9:16 · clique para ampliar</span></div><div class="stories" id="stories"></div></section>
+<section class="painel" id="p-agenda"><div class="dica"><span>Tudo em ordem de publicação, com a hora sugerida pela Muse · para agendar no Meta: copie a legenda, baixe as imagens e marque "Agendei" · <a href="aprovacao/index.html" target="_blank" style="color:inherit">página de aprovação do cliente ↗</a></span><label><input type="checkbox" id="soAprov"> só aprovados</label></div><div class="ag" id="agenda"></div></section>
+<section class="painel" id="p-whats"><div class="dica"><span>Peças para os grupos do WhatsApp · clique para ampliar e ver a mensagem</span></div><div id="whats"></div></section>
+</div>
+<div class="mod" id="mod"><button class="fechar" id="fx" aria-label="Fechar">×</button><button class="nav p" id="pv" aria-label="Anterior">‹</button><button class="nav x" id="nx" aria-label="Próximo">›</button>
+<div class="box"><img id="mi" alt=""><div class="lat"><div class="tiras" id="tiras"></div><h2 id="mt"></h2><div class="d" id="md"></div><div class="leg" id="ml"></div><div class="conf" id="mc"></div><div class="acoes"><button class="b pri" id="bc">Copiar legenda</button><a class="b" id="bp" download>Baixar imagem</a><button class="b" id="bsl" hidden>Próximo slide ›</button><button class="b" id="bt" hidden>Baixar todos os slides</button></div></div></div></div>
+<script>
+const FEED=[{"id":"feed/2026-12-11 Orbit · As fotos chegaram","data":"2026-12-11","img":"feed/2026-12-11%20Orbit%20%C2%B7%20As%20fotos%20chegaram.png","titulo":"Orbit: as fotos chegaram","legenda":"As fotos do Orbit chegaram! 📸\n\nTalks, painel de fishbowl, Kahoot, adesivo pra todo lado e uma sala cheia de gente da comunidade. Todas as fotos estão no link do destaque do evento.\n\nSe encontrar alguém por lá, marca nos comentários 👾","conferir":"Conferir o nome do destaque onde está o link das fotos. Logo recriada em HTML: trocar pelo arquivo original se a comunidade mandar. Hora sugerida.","slides":[],"status":"rascunho","hora":"18:30","feedback":"","codigo":"FD-1211","formato":"Post"},{"id":"feed/2026-12-12 Orbit · Como foi","data":"2026-12-12","img":"feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi.png","titulo":"Como foi o Orbit (carrossel de fotos)","legenda":"Como foi o Orbit 2ª edição 💜\n\nCasa cheia na UniSenac, quatro talks, painel de fishbowl, coffee pra trocar ideia e Kahoot valendo pódio no final.\n\nObrigado a Bruna Ribeiro, Alessandro Carvalho, Cleberson Saller, Juliana Boeira, Bruno Centurião, Everton Vieira e Victor Antoniazzi por dividirem o palco com a gente, e a todo mundo que fez parte. E um salve especial pro Caetano, que topou a missão de tocar os eventos da comunidade: o Orbit foi o primeiro de muitos 🚀\n\nTodas as fotos estão no link do destaque. Marca quem tava lá 👾","conferir":"Marcar os @ dos palestrantes e da Trivium Tech (chaveiros na lâmina 17). Conferir o nome do destaque do link. Hora sugerida. Marcar o @ do Caetano (lâmina 12).","slides":["feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/01.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/02.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/03.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/04.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/05.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/06.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/07.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/08.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/09.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/10.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/11.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/12.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/13.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/14.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/15.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/16.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/17.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/18.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/19.png","feed/2026-12-12%20Orbit%20%C2%B7%20Como%20foi/20.png"],"status":"rascunho","hora":"18:30","feedback":"","codigo":"FD-1212","formato":"Carrossel · 20"}], STORIES=[{"id":"stories/2026-12-11 Orbit · S1 Story as fotos chegaram","data":"2026-12-11","img":"stories/2026-12-11%20Orbit%20%C2%B7%20S1%20Story%20as%20fotos%20chegaram.png","titulo":"Destaque · Orbit (12 stories)","legenda":"Story 1: Link: https://drive.google.com/drive/folders/1d3V-XbUh1xlNUZMMIst_q1ES5ZZH1Eg7\n\nStory 2: (legenda a escrever)\n\nStory 3: (legenda a escrever)\n\nStory 4: (legenda a escrever)\n\nStory 5: (legenda a escrever)\n\nStory 6: (legenda a escrever)\n\nStory 7: (legenda a escrever)\n\nStory 8: (legenda a escrever)\n\nStory 9: (legenda a escrever)\n\nStory 10: (legenda a escrever)\n\nStory 11: (legenda a escrever)\n\nStory 12: (legenda a escrever)","conferir":"Colar o adesivo de LINK (pasta do Drive com todas as fotos) no espaço vazio abaixo da faixa \"TOCA NO LINK AQUI\". Salvar os 12 stories no destaque do Orbit.","slides":["stories/2026-12-11%20Orbit%20%C2%B7%20S1%20Story%20as%20fotos%20chegaram.png","stories/2026-12-11%20Orbit%20%C2%B7%20S10%20Story%20brindes.png","stories/2026-12-11%20Orbit%20%C2%B7%20S11%20Story%20Kahoot.png","stories/2026-12-11%20Orbit%20%C2%B7%20S12%20Story%20encerramento.png","stories/2026-12-11%20Orbit%20%C2%B7%20S2%20Story%20abertura.png","stories/2026-12-11%20Orbit%20%C2%B7%20S3%20Story%20Bruna%20Ribeiro.png","stories/2026-12-11%20Orbit%20%C2%B7%20S4%20Story%20Alessandro%20Carvalho.png","stories/2026-12-11%20Orbit%20%C2%B7%20S5%20Story%20Cleberson%20Saller.png","stories/2026-12-11%20Orbit%20%C2%B7%20S6%20Story%20Juliana%20Boeira.png","stories/2026-12-11%20Orbit%20%C2%B7%20S7%20Story%20coffee.png","stories/2026-12-11%20Orbit%20%C2%B7%20S8%20Story%20painel.png","stories/2026-12-11%20Orbit%20%C2%B7%20S9%20Story%20Caetano.png"],"status":"rascunho","hora":"18:30","feedback":"","codigo":"FD-1211a","formato":"Story"}], WHATS=[];
+const KEY='grade-from-dev-to-dev-ordem';
+const original=FEED.map(p=>p.id).reverse();
+let ordem=original.slice();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s)&&s.length===original.length&&s.every(id=>original.includes(id)))ordem=s;}catch(e){}
+const por=Object.fromEntries(FEED.map(p=>[p.id,p]));
+const ST={"rascunho":"Rascunho","para_aprovar":"Com o cliente","ajuste":"Ajuste pedido","aprovado":"Aprovado","agendado":"Agendado","publicado":"Publicado","recusado":"Recusado"};function badge(p){return p.status&&p.status!=='rascunho'?'<span class="stb '+p.status+'">'+ST[p.status]+'</span>':''}
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(ordem))}catch(e){}}
+function dataBR(d){if(!d)return'';const [a,m,dd]=d.split('-');return dd+'/'+m+'/'+a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let sl=0,lista=[],atual=0,arr=null,rotulo='';
+const grid=document.getElementById('grid');
+function renderFeed(){grid.innerHTML=FEED.length?'':'<div class="vazio" style="grid-column:1/-1">Nenhuma peça no feed ainda. Coloque os PNGs em feed/ e rode: node gerar.cjs</div>';ordem.forEach((id,i)=>{const p=por[id],el=document.createElement('div');el.className='it';el.draggable=true;
+ el.innerHTML='<img src="'+p.img+'" alt=""><span class="n">'+(i+1)+(p.data?' · '+dataBR(p.data).slice(0,5):'')+'</span>'+(p.slides&&p.slides.length>1?'<span class="car">1/'+p.slides.length+'</span>':'')+badge(p);
+ el.onclick=()=>abrir(ordem.map(k=>por[k]),i,'Feed');
+ el.ondragstart=e=>{arr=id;el.classList.add('arrastando');e.dataTransfer.effectAllowed='move'};
+ el.ondragend=()=>{el.classList.remove('arrastando');document.querySelectorAll('.alvo').forEach(x=>x.classList.remove('alvo'))};
+ el.ondragover=e=>{e.preventDefault();el.classList.add('alvo')};el.ondragleave=()=>el.classList.remove('alvo');
+ el.ondrop=e=>{e.preventDefault();if(!arr||arr===id)return;const de=ordem.indexOf(arr),para=ordem.indexOf(id);ordem.splice(de,1);ordem.splice(para,0,arr);salvar();renderFeed()};
+ grid.appendChild(el)})}
+function renderStories(){const c=document.getElementById('stories');c.innerHTML=STORIES.length?'':'<div class="vazio">Nenhum story ainda.</div>';
+ STORIES.forEach((p,i)=>{const el=document.createElement('div');el.className='st';el.innerHTML='<img src="'+p.img+'" alt="">'+(p.data?'<span class="n">'+dataBR(p.data).slice(0,5)+'</span>':'')+(p.slides&&p.slides.length>1?'<span class="car">1/'+p.slides.length+'</span>':'');el.onclick=()=>abrir(STORIES,i,'Story');c.appendChild(el)})}
+function renderWhats(){const c=document.getElementById('whats');c.innerHTML=WHATS.length?'':'<div class="vazio">Nenhum grupo de WhatsApp configurado.</div>';
+ WHATS.forEach(g=>{const s=document.createElement('div');s.className='grupo';
+  s.innerHTML='<h3>'+esc(g.nome)+' <span style="color:var(--mu);font-weight:400;font-size:13px">· '+g.itens.length+' peça'+(g.itens.length===1?'':'s')+'</span></h3>'+(g.sobre?'<p>'+esc(g.sobre)+'</p>':'');
+  const ch=document.createElement('div');ch.className='chat';
+  if(!g.itens.length)ch.innerHTML='<div class="vazio">Nenhuma peça para este grupo ainda.</div>';
+  g.itens.forEach((p,i)=>{const b=document.createElement('div');b.className='bolha';b.innerHTML='<img src="'+p.img+'" alt=""><div class="t">'+esc(p.titulo)+'</div>';b.onclick=()=>abrir(g.itens,i,'WhatsApp · '+g.nome);ch.appendChild(b)});
+  s.appendChild(ch);c.appendChild(s)})}
+const mod=document.getElementById('mod');
+function abrir(l,i,r){lista=l;rotulo=r;mostrar(i)}
+function mostrar(i){atual=(i+lista.length)%lista.length;const p=lista[atual];
+ document.getElementById('mi').src=p.img;document.getElementById('mt').textContent=p.titulo;
+ document.getElementById('md').textContent=rotulo+' · '+(p.codigo||'')+' · '+(ST[p.status]||'')+(p.data?' · '+dataBR(p.data)+(p.hora?' às '+p.hora:''):'')+' · '+(atual+1)+' de '+lista.length;
+ document.getElementById('ml').textContent=p.legenda;document.getElementById('mc').textContent=(p.feedback?'Retorno do cliente: '+p.feedback+' · ':'')+(p.conferir?'Conferir: '+p.conferir:'');document.getElementById('mc').style.whiteSpace='pre-wrap';
+ sl=0;pintaSlide();document.getElementById('bc').textContent='Copiar legenda';mod.classList.add('on')}
+function pintaSlide(){const p=lista[atual],n=p.slides&&p.slides.length>1?p.slides.length:0,u=n?p.slides[sl]:p.img,mi=document.getElementById('mi');mi.src=u;mi.classList.toggle('sl',!!n);
+ const bp=document.getElementById('bp');bp.href=u;bp.download=decodeURIComponent(u.split('/').pop());bp.textContent=n?'Baixar este slide':'Baixar imagem';
+ const b=document.getElementById('bsl'),t=document.getElementById('bt');b.hidden=t.hidden=!n;if(n)b.textContent='Slide '+(sl+1)+' de '+n+' ›';
+ const tr=document.getElementById('tiras');tr.innerHTML='';tr.hidden=!n;if(n)p.slides.forEach((u,i)=>{const bt=document.createElement('button');bt.className=i===sl?'on':'';bt.innerHTML='<img src="'+u+'" alt=""><b>'+(i+1)+'</b>';bt.onclick=()=>{sl=i;pintaSlide()};tr.appendChild(bt)})}
+function proxSlide(){const p=lista[atual];if(!(p.slides&&p.slides.length>1))return;sl=(sl+1)%p.slides.length;pintaSlide()}
+document.getElementById('mi').onclick=proxSlide;document.getElementById('bsl').onclick=proxSlide;
+document.getElementById('bt').onclick=()=>{const p=lista[atual];p.slides.forEach((u,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=u;a.download=decodeURIComponent(u.split('/').pop());document.body.appendChild(a);a.click();a.remove()},i*400))};
+document.getElementById('bc').onclick=async()=>{const t=lista[atual].legenda;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}const b=document.getElementById('bc');b.textContent='Copiado ✓';setTimeout(()=>{b.textContent='Copiar legenda'},1800)};
+document.getElementById('fx').onclick=()=>mod.classList.remove('on');
+mod.onclick=e=>{if(e.target===mod)mod.classList.remove('on')};
+document.getElementById('pv').onclick=()=>mostrar(atual-1);document.getElementById('nx').onclick=()=>mostrar(atual+1);
+document.addEventListener('keydown',e=>{if(!mod.classList.contains('on'))return;if(e.key==='Escape')mod.classList.remove('on');if(e.key==='ArrowLeft')mostrar(atual-1);if(e.key==='ArrowRight')mostrar(atual+1)});
+document.getElementById('reset').onclick=()=>{ordem=original.slice();salvar();renderFeed()};
+document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.abas button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.painel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.aba));try{localStorage.setItem(KEY+'-aba',b.dataset.aba)}catch(e){}});
+try{const a=localStorage.getItem(KEY+'-aba');if(a){const b=document.querySelector('.abas button[data-aba="'+a+'"]');if(b)b.click()}}catch(e){}
+const TODOS=[...FEED.map(p=>Object.assign({},p,{aba:'Feed'})),...STORIES.map(p=>Object.assign({},p,{aba:'Story'})),...WHATS.flatMap(g=>g.itens.map(p=>Object.assign({},p,{aba:'WhatsApp · '+g.nome})))].sort((a,b)=>(a.data+(a.hora||'99')).localeCompare(b.data+(b.hora||'99')));
+const AKEY=KEY+'-agendei';let agendei={};try{agendei=JSON.parse(localStorage.getItem(AKEY)||'{}')}catch(e){}
+function renderAgenda(){const c=document.getElementById('agenda'),so=document.getElementById('soAprov').checked;c.innerHTML='';let mes='';
+ const l=TODOS.filter(p=>!so||['aprovado','agendado'].includes(p.status));if(!l.length){c.innerHTML='<div class="vazio">Nada aqui ainda.</div>';return}
+ l.forEach(p=>{const m=p.data?p.data.slice(0,7):'';if(m!==mes){mes=m;const h=document.createElement('h4');h.textContent=m?new Date(m+'-15').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):'Sem data';c.appendChild(h)}
+  const feito=p.status==='agendado'||p.status==='publicado'||agendei[p.id];const d=document.createElement('div');d.className='lin'+(feito?' ok':'');
+  const dia=p.data?['dom','seg','ter','qua','qui','sex','sáb'][new Date(p.data+'T12:00').getDay()]+' '+dataBR(p.data).slice(0,5):'';
+  d.innerHTML='<img src="'+p.img+'" alt=""><div><div class="q">'+esc(dia)+(p.hora?' · '+esc(p.hora):'')+' — '+esc(p.titulo)+'</div><div class="m">'+esc(p.aba)+(p.slides&&p.slides.length>1?' · '+p.slides.length+' slides':'')+' · '+esc(p.codigo||'')+' · '+(ST[p.status]||'')+(p.feedback?' · retorno: '+esc(p.feedback):'')+'</div></div>'
+   +'<div class="bt"><button data-a="leg">Copiar legenda</button><button data-a="img">Baixar '+(p.slides&&p.slides.length>1?'slides':'imagem')+'</button><button data-a="ok" class="'+(feito?'feito':'')+'">'+(feito?'Agendado ✓':'Agendei')+'</button></div>';
+  d.querySelector('img').onclick=()=>abrir(l,l.indexOf(p),p.aba);
+  d.querySelector('[data-a=leg]').onclick=async e=>{try{await navigator.clipboard.writeText(p.legenda)}catch(x){}e.target.textContent='Copiado ✓'};
+  d.querySelector('[data-a=img]').onclick=()=>{(p.slides&&p.slides.length>1?p.slides:[p.img]).forEach((u,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=u;a.download=decodeURIComponent(u.split('/').pop());document.body.appendChild(a);a.click();a.remove()},i*400))};
+  d.querySelector('[data-a=ok]').onclick=()=>{if(p.status==='agendado'||p.status==='publicado')return;agendei[p.id]=!agendei[p.id];try{localStorage.setItem(AKEY,JSON.stringify(agendei))}catch(x){}renderAgenda()};
+  c.appendChild(d)})}
+document.getElementById('soAprov').onchange=renderAgenda;
+renderFeed();renderStories();renderWhats();renderAgenda();
+</script></body></html>
